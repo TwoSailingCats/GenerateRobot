@@ -1,0 +1,77 @@
+<mujoco model="Robot Support">
+  <default>
+    <default class="/"/>
+  </default>
+  <asset>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.10000000000000001 0.20000000000000001 0.29999999999999999" rgb2="0.90000000000000002 0.29999999999999999 0.40000000000000002" width="415" height="512"/>
+    <material name="grid" class="/" texture="grid" texrepeat="1 1" texuniform="true" reflectance="0.20000000000000001"/>
+  </asset>
+  <worldbody>
+    <geom name="//unnamed_geom_0" class="/" type="plane" size="20 10 0.050000000000000003" material="grid"/>
+    <body name="yp_rail" pos="0 5 15">
+      <geom name="//unnamed_geom_1" class="/" type="cylinder" contype="1" conaffinity="1" size="0.10000000000000001 10" pos="0 0 0" zaxis="1 0 0"/>
+    </body>
+    <body name="yn_rail" pos="0 -5 15">
+      <geom name="//unnamed_geom_2" class="/" type="cylinder" contype="1" conaffinity="1" size="0.10000000000000001 10" pos="0 0 0" zaxis="1 0 0"/>
+    </body>
+    <body name="xp_rail" pos="10 0 15">
+      <geom name="//unnamed_geom_3" class="/" type="cylinder" contype="1" conaffinity="1" size="0.10000000000000001 5" pos="0 0 0" zaxis="0 1 0"/>
+    </body>
+    <body name="xn_rail" pos="-10 0 15">
+      <geom name="//unnamed_geom_4" class="/" type="cylinder" contype="1" conaffinity="1" size="0.10000000000000001 5" pos="0 0 0" zaxis="0 1 0"/>
+    </body>
+    <body name="yp_slider" pos="0 5 15">
+      <joint name="yp_slide" class="/" type="slide" axis="1 0 0" range="-10 10" damping="6"/>
+      <geom name="//unnamed_geom_5" class="/" type="cylinder" contype="0" conaffinity="0" size="0.20000000000000001 1" rgba="0 1 0 1" pos="0 0 0" zaxis="1 0 0"/>
+      <site name="yp_cablepoint" class="/" pos="0 0 0"/>
+    </body>
+    <body name="yn_slider" pos="0 -5 15">
+      <joint name="yn_slide" class="/" type="slide" axis="1 0 0" range="-10 10" damping="6"/>
+      <geom name="//unnamed_geom_6" class="/" type="cylinder" contype="0" conaffinity="0" size="0.20000000000000001 1" rgba="0 1 0 1" pos="0 0 0" zaxis="1 0 0"/>
+      <site name="yn_cablepoint" class="/" pos="0 0 0"/>
+    </body>
+    <body name="xp_slider" pos="10 0 15">
+      <joint name="xp_slide" class="/" type="slide" axis="0 1 0" range="-5 5" damping="6"/>
+      <geom name="//unnamed_geom_7" class="/" type="cylinder" contype="0" conaffinity="0" size="0.20000000000000001 1" rgba="0 1 0 1" pos="0 0 0" zaxis="0 1 0"/>
+      <site name="xp_cablepoint" class="/" pos="0 0 0"/>
+    </body>
+    <body name="xn_slider" pos="-10 0 15">
+      <joint name="xn_slide" class="/" type="slide" axis="0 1 0" range="-5 5" damping="6"/>
+      <geom name="//unnamed_geom_8" class="/" type="cylinder" contype="0" conaffinity="0" size="0.20000000000000001 1" rgba="0 1 0 1" pos="0 0 0" zaxis="0 1 0"/>
+      <site name="xn_cablepoint" class="/" pos="0 0 0"/>
+    </body>
+    <body name="hips" pos="0 0 2">
+      <geom name="//unnamed_geom_9" class="/" type="box" size="0.5 0.5 0.5" pos="0 0 -0.5"/>
+      <site name="hips" class="/" pos="0 0 0"/>
+      <joint name="//unnamed_joint_4" class="/" type="free"/>
+    </body>
+  </worldbody>
+  <tendon>
+    <spatial name="yp_tendon" class="/" limited="true" range="0.10000000000000001 30" width="0.10000000000000001">
+      <site site="hips"/>
+      <site site="yp_cablepoint"/>
+    </spatial>
+    <spatial name="yn_tendon" class="/" limited="true" range="0.10000000000000001 30" width="0.10000000000000001">
+      <site site="hips"/>
+      <site site="yn_cablepoint"/>
+    </spatial>
+    <spatial name="xp_tendon" class="/" limited="true" range="0.10000000000000001 30" width="0.10000000000000001">
+      <site site="hips"/>
+      <site site="xp_cablepoint"/>
+    </spatial>
+    <spatial name="xn_tendon" class="/" limited="true" range="0.10000000000000001 30" width="0.10000000000000001">
+      <site site="hips"/>
+      <site site="xn_cablepoint"/>
+    </spatial>
+  </tendon>
+  <actuator>
+    <motor name="yp_motor" class="/" ctrlrange="-20 20" gear="40" joint="yp_slide"/>
+    <motor name="yn_motor" class="/" ctrlrange="-20 20" gear="40" joint="yn_slide"/>
+    <motor name="xp_motor" class="/" ctrlrange="-20 20" gear="40" joint="xp_slide"/>
+    <motor name="xn_motor" class="/" ctrlrange="-20 20" gear="40" joint="xn_slide"/>
+    <general name="yp_musc" class="/" ctrllimited="true" ctrlrange="-1 1" tendon="yp_tendon" dyntype="none" gainprm="5000 0 0" biasprm="50 -20 0"/>
+    <general name="yn_musc" class="/" ctrllimited="true" ctrlrange="-1 1" tendon="yn_tendon" dyntype="none" gainprm="5000 0 0" biasprm="50 -20 0"/>
+    <general name="xp_musc" class="/" ctrllimited="true" ctrlrange="-1 1" tendon="xp_tendon" dyntype="none" gainprm="5000 0 0" biasprm="50 -20 0"/>
+    <general name="xn_musc" class="/" ctrllimited="true" ctrlrange="-1 1" tendon="xn_tendon" dyntype="none" gainprm="5000 0 0" biasprm="50 -20 0"/>
+  </actuator>
+</mujoco>
